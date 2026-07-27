@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Study Assistant - {{ subtopic_name }}{% endblock %}
+
+{% block content %}
+<div class="glass-card">
+    <h2>{{ subtopic_name }}</h2>
+    <p>Unit: {{ unit|title }}</p>
+    <p>Estimated time: {{ time_estimate }} minutes</p>
+    <a href="{{ url_for('home') }}" class="btn btn-secondary">← Back to Study Plan</a>
+</div>
+
+<div class="content-section">
+    <div class="content-tabs">
+        <div class="tab active" data-tab="flashcards">📝 Flashcards</div>
+        <div class="tab" data-tab="mnemonics">🧠 Mnemonics</div>
+        <div class="tab" data-tab="explanation">👶 5th Grade Explanation</div>
+        <div class="tab" data-tab="materials">📚 Materials</div>
+        <div class="tab" data-tab="chat">💬 Chat</div>
+    </div>
+    
+    <div id="flashcards" class="tab-content active">
+        <h3>Flashcards</h3>
+        <p class="tab-description">Click on a card to flip it and reveal the answer.</p>
+        {% if flashcards %}
+            <div class="flashcard-container">
+                {% for card in flashcards %}
+                <div class="flashcard">
+                    <div class="flashcard-front">
+                        <p>{{ card.front }}</p>
+                    </div>
+                    <div class="flashcard-back">
+                        <p>{{ card.back }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="spinner"></div>
+            <p class="text-center">Generating flashcards for {{ subtopic_name }}...</p>
+        {% endif %}
+    </div>
+    
+    <div id="mnemonics" class="tab-content">
+        <h3>Mnemonics</h3>
+        <p class="tab-description">Memory aids to help you remember key concepts.</p>
+        {% if mnemonics %}
+            <div class="glass-card">
+                {{ mnemonics|safe }}
+            </div>
+        {% else %}
+            <div class="spinner"></div>
+            <p class="text-center">Creating mnemonics for {{ subtopic_name }}...</p>
+        {% endif %}
+    </div>
+    
+    <div id="explanation" class="tab-content">
+        <h3>5th Grade Explanation</h3>
+        <p class="tab-description">Complex concepts explained in simple terms.</p>
+        {% if explanation %}
+            <div class="glass-card">
+                {{ explanation|safe }}
+            </div>
+        {% else %}
+            <div class="spinner"></div>
+            <p class="text-center">Simplifying {{ subtopic_name }} for you...</p>
+        {% endif %}
+    </div>
+    
+    <div id="materials" class="tab-content">
+        <h3>Study Materials</h3>
+        <p class="tab-description">PDF documents related to this subtopic.</p>
+        {% if files %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>File Name</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for file in files %}
+                    <tr>
+                        <td>{{ file.file_name }}</td>
+                        <td>
+                            <a href="{{ file.file_path }}" target="_blank" class="btn btn-primary">View</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="alert alert-warning">
+                No materials found for this subtopic. Please upload PDF files for {{ unit }} in the <a href="{{ url_for('upload') }}">Upload</a> section.
+            </div>
+        {% endif %}
+    </div>
+    
+    <div id="chat" class="tab-content">
+        <h3>Ask Questions</h3>
+        <p class="tab-description">Have questions about {{ subtopic_name }}? Ask here!</p>
+        <div class="chat-container">
+            <div class="chat-messages">
+                {% if not messages %}
+                    <div class="message assistant-message">
+                        Hello! I'm your study assistant for {{ subtopic_name }}. What questions do you have about this topic?
+                    </div>
+                {% else %}
+                    {% for message in messages %}
+                    <div class="message {% if message.role == 'user' %}user-message{% else %}assistant-message{% endif %}">
+                        {{ message.content }}
+                    </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+            <form id="chat-form" class="chat-input" method="post" action="{{ url_for('subtopic_chat') }}">
+                <input type="hidden" name="unit" value="{{ unit }}">
+                <input type="hidden" name="subtopic" value="{{ subtopic_name }}">
+                <input type="text" id="message-input" name="query" placeholder="Ask a question about {{ subtopic_name }}..." required>
+                <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

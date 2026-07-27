@@ -1,0 +1,45 @@
+.text-center {
+    text-align: center;
+}
+
+.tab-description {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.study-plan-info {
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 10px 15px;
+    border-radius: 8px;
+    border-left: 3px solid var(--accent-color);
+    margin-top: 15px;
+}
+
+/* Improved subtopic list */
+.subtopic-list {
+    list-style-type: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+/* Improved navigation */
+.nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Add icons to navigation */
+.nav-links a:nth-child(1)::before {
+    content: "🏠";
+}
+
+.nav-links a:nth-child(2)::before {
+    content: "📤";
+}
+
+.nav-links a:nth-child(3)::before {
+    content: "⚙️";
+}
+

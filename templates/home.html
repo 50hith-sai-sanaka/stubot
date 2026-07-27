@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Study Assistant - Home{% endblock %}
+
+{% block content %}
+<div class="glass-card">
+    <h2>📘 Plan Your Study</h2>
+    <form method="post" action="{{ url_for('home') }}">
+        <label for="unit">Select Unit</label>
+        <select name="unit" id="unit" required>
+            <option value="" disabled selected>-- Choose Unit --</option>
+            {% for unit in units %}
+            <option value="{{ unit }}">{{ unit|title }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="time">Time Available</label>
+        <input type="number" id="time" name="time" placeholder="Enter time (e.g., 3)" min="1" required>
+
+        <select name="time_unit" id="time_unit" required>
+            <option value="minutes">Minutes</option>
+            <option value="hours">Hours</option>
+            <option value="days">Days</option>
+        </select>
+
+        <input type="submit" value="Generate Study Plan">
+    </form>
+</div>
+
+{% if topics %}
+<div class="glass-card">
+    <h2>Study Plan for {{ selected_unit|title }}</h2>
+    <p>Time available: {{ time_value }} {{ time_unit }}</p>
+    <p class="study-plan-info">Topics and subtopics are organized by estimated time. Green checkmarks (✓) indicate topics you have time for, while red X marks (✗) indicate topics that may take longer than your available time.</p>
+</div>
+
+<div class="study-plan">
+    {% for topic, subtopics in topics.items() %}
+    <div class="topic-card">
+        <div class="topic-title">{{ topic }}</div>
+        <ul class="subtopic-list">
+            {% for subtopic in subtopics %}
+            <li class="subtopic-item" data-time="{{ subtopic.time }}">
+                <a href="{{ url_for('subtopic', unit=selected_unit, subtopic=subtopic.name) }}">
+                    {{ subtopic.name }}
+                </a>
+                <span class="time-estimate">{{ subtopic.time }} min</span>
+                <span class="availability-indicator"></span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+

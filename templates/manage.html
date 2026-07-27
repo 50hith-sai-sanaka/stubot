@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Study Assistant - Manage{% endblock %}
+
+{% block content %}
+<div class="glass-card">
+    <h2>Manage Study Materials</h2>
+    
+    {% if success %}
+    <div class="alert alert-success">{{ success }}</div>
+    {% endif %}
+    
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    
+    <form method="post">
+        <label for="unit">Select Unit to Manage:</label>
+        <select name="unit" id="unit" required>
+            <option value="" disabled selected>-- Select Unit --</option>
+            {% for unit in units %}
+            <option value="{{ unit }}" {% if selected_unit == unit %}selected{% endif %}>{{ unit|title }}</option>
+            {% endfor %}
+        </select>
+        
+        <button type="submit" class="btn btn-primary">View Files</button>
+    </form>
+</div>
+
+{% if files %}
+<div class="glass-card">
+    <h3>Files in {{ selected_unit|title }}</h3>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>File Name</th>
+                <th>Upload Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for file in files %}
+            <tr>
+                <td>{{ file[1] }}</td>
+                <td>{{ file[4] }}</td>
+                <td>
+                    <a href="{{ file[3] }}" target="_blank" class="btn btn-primary">View</a>
+                    <form method="post" action="{{ url_for('delete_file') }}" style="display: inline;">
+                        <input type="hidden" name="file_id" value="{{ file[0] }}">
+                        <input type="hidden" name="unit" value="{{ selected_unit }}">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this file?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}
+

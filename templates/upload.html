@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Study Assistant - Upload{% endblock %}
+
+{% block content %}
+<div class="glass-card">
+    <h2>Upload Study Materials</h2>
+    
+    {% if success %}
+    <div class="alert alert-success">{{ success }}</div>
+    {% endif %}
+    
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    
+    <form method="post" enctype="multipart/form-data">
+        <label for="unit">Select Unit</label>
+        <select name="unit" id="unit" required>
+            <option value="" disabled selected>-- Choose Unit --</option>
+            {% for unit in units %}
+            <option value="{{ unit }}">{{ unit|title }}</option>
+            {% endfor %}
+        </select>
+        
+        <label for="file">Select PDF File</label>
+        <input type="file" name="file" id="file" accept=".pdf" required>
+        
+        <input type="submit" value="Upload">
+    </form>
+</div>
+{% endblock %}
+
